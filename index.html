@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kevin Paul – DevOps Engineer &amp; Developer Tools</title>
+  <meta name="description" content="Kevin Paul, DevOps engineer near Ulm, Germany. Developer tools with TypeScript and Tauri, CI/CD with Jenkins and Groovy, AI agents in daily use.">
+  <meta property="og:title" content="Kevin Paul – DevOps Engineer &amp; Developer Tools">
+  <meta property="og:description" content="I build the tools other developers build with.">
+  <meta property="og:url" content="https://kevinnovation.de/">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#top" aria-label="Back to top"><span class="logo-dot"></span>kevinnovation</a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="#focus">Focus</a>
+        <a href="#pipeline">Career</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="kbd-btn" type="button" data-cmdk aria-label="Open command palette">
+        <kbd>⌘</kbd><kbd>K</kbd>
+      </button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas class="aurora" aria-hidden="true"></canvas>
+      <div class="aurora-fallback" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-tag fade-in" style="--d:.1s">
+          <span class="status-dot"></span>DevOps Engineer · Developer Tools<span class="opt">&nbsp;· Ulm, Germany</span>
+        </p>
+        <h1 class="hero-title" aria-label="Kevin Paul.">
+          <span class="mask"><span style="--d:.25s">Kevin</span></span>
+          <span class="mask"><span style="--d:.4s">Paul<i>.</i></span></span>
+        </h1>
+        <p class="hero-sub fade-in" style="--d:.75s">
+          I build the tools<br> other developers build with.
+        </p>
+        <div class="hero-cta fade-in" style="--d:.95s">
+          <a class="btn btn-primary magnetic" href="#contact"><span>Say hello</span></a>
+          <a class="btn btn-ghost" href="mailto:kevin.paul@tuta.io?subject=R%C3%A9sum%C3%A9%20request">Request résumé</a>
+        </div>
+      </div>
+      <a class="scroll-hint fade-in" style="--d:1.4s" href="#statement" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ============ STATEMENT (words light up on scroll) ============ -->
+    <section class="statement" id="statement">
+      <p class="scrub">
+        I began with servers and networks. Then came software.
+        Today both meet at Bosch Rexroth: developer tools, pipelines
+        and the architecture behind them. AI makes me faster, never careless.
+      </p>
+    </section>
+
+    <!-- ============ NUMBERS ============ -->
+    <section class="stats" aria-label="At a glance">
+      <div class="stat reveal">
+        <span class="num" data-count-since="2007">19</span>
+        <span class="lbl">years in IT</span>
+      </div>
+      <div class="stat reveal">
+        <span class="num"><span data-count="10">10</span>+</span>
+        <span class="lbl">years writing software</span>
+      </div>
+      <div class="stat reveal">
+        <span class="num"><span data-count="100">100</span>+</span>
+        <span class="lbl">projects I run <span class="nw">CI/CD</span> for</span>
+      </div>
+      <div class="stat reveal">
+        <span class="num" data-count="4800">4,800</span>
+        <span class="lbl">Android app downloads</span>
+      </div>
+    </section>
+
+    <!-- ============ FOCUS (bento) ============ -->
+    <section class="section" id="focus">
+      <header class="section-head">
+        <p class="eyebrow reveal">Focus</p>
+        <h2 class="headline reveal">Where I do my best work.</h2>
+      </header>
+
+      <div class="bento">
+        <!-- CI/CD -->
+        <article class="tile tile-xl spot reveal t-blue">
+          <span class="tile-kicker">CI/CD &amp; DevOps</span>
+          <h3>Pipelines<br>that just work.</h3>
+          <p>Jenkins shared libraries in Groovy and workflows in GitHub Actions. Builds, tests and releases run on their own.</p>
+          <div class="mini-pipe" aria-hidden="true">
+            <div class="mp-track"><span class="mp-run"></span></div>
+            <div class="mp-stage"><i></i><span>Checkout</span></div>
+            <div class="mp-stage"><i></i><span>Build</span></div>
+            <div class="mp-stage"><i></i><span>Test</span></div>
+            <div class="mp-stage"><i></i><span>Release</span></div>
+          </div>
+        </article>
+
+        <!-- Terminal -->
+        <article class="tile tile-term spot reveal">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>zsh — devtool</span></div>
+          <pre class="term" aria-label="Animated terminal: a Rust tool compiles, then a Jenkins pipeline runs."><code></code></pre>
+          <div class="term-status" aria-hidden="true"><b>NORMAL</b><span>⎇ main</span><span>utf-8 · zsh</span></div>
+        </article>
+
+        <!-- Rust & Tauri -->
+        <article class="tile spot reveal t-orange">
+          <span class="tile-kicker">Developer tools</span>
+          <h3>Rust &amp; Tauri.</h3>
+          <p>Lean desktop tools: React and TypeScript up front, Rust and Tauri underneath.</p>
+          <div class="big-glyph" aria-hidden="true">🦀</div>
+        </article>
+
+        <!-- Architecture -->
+        <article class="tile spot reveal t-teal">
+          <span class="tile-kicker">Architecture</span>
+          <h3>Easy to change.<br>Hard to break.</h3>
+          <svg class="arch" viewBox="0 0 240 120" aria-hidden="true">
+            <path d="M30 60 L110 25 M30 60 L110 95 M110 25 L200 60 M110 95 L200 60 M110 25 L110 95"/>
+            <circle cx="30" cy="60" r="7"/><circle cx="110" cy="25" r="7"/>
+            <circle cx="110" cy="95" r="7"/><circle cx="200" cy="60" r="9" class="core"/>
+            <circle cx="200" cy="60" r="18" class="halo"/>
+            <path class="pk" d="M30 60 L110 25 L200 60"/><path class="pk" d="M30 60 L110 95 L200 60"/>
+          </svg>
+        </article>
+
+        <!-- AI -->
+        <article class="tile tile-wide spot reveal t-violet">
+          <div class="orb-wrap" aria-hidden="true"><div class="orb"></div></div>
+          <div class="tile-text">
+            <span class="tile-kicker">AI</span>
+            <h3>Agents draft. I decide.</h3>
+            <p>Coding agents in my daily work – and a prototype MCP server I built so they can drive our in-house tool. Local language models on my own hardware, and a master’s thesis on neural networks for radar data. Architecture, review and responsibility stay with me.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="marquee reveal" aria-label="Technologies I work with">
+        <ul>
+          <li>TypeScript</li><li>React</li><li>Rust</li><li>Tauri</li><li>Kotlin</li><li>Jetpack Compose</li><li>Groovy</li><li>Jenkins</li><li>GitHub Actions</li>
+          <li>Java</li><li>Spring</li><li>Angular</li><li>Python</li><li>Docker</li><li>Linux</li><li>MCP</li><li>LLMs</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>TypeScript</li><li>React</li><li>Rust</li><li>Tauri</li><li>Kotlin</li><li>Jetpack Compose</li><li>Groovy</li><li>Jenkins</li><li>GitHub Actions</li>
+          <li>Java</li><li>Spring</li><li>Angular</li><li>Python</li><li>Docker</li><li>Linux</li><li>MCP</li><li>LLMs</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CAREER AS A PIPELINE ============ -->
+    <section class="pipeline" id="pipeline">
+      <div class="pipe-sticky">
+        <header class="pipe-head">
+          <div>
+            <p class="eyebrow">Career</p>
+            <h2 class="headline">Pipeline <span class="mono">#career</span></h2>
+          </div>
+          <div class="pipe-status" aria-hidden="true">
+            <span class="pill-run"><span class="spinner"></span>running since 2007</span>
+            <span class="pipe-count"><b class="pipe-done">0</b>/6 stages</span>
+          </div>
+        </header>
+        <div class="pipe-progress" aria-hidden="true"><span></span></div>
+
+        <ol class="pipe-track">
+          <li class="stage">
+            <div class="stage-top"><span class="check" aria-hidden="true"></span><span class="when">2007 – 2010</span></div>
+            <h3>IT Specialist, Systems Integration</h3>
+            <p class="org">Wieland · Apprenticeship</p>
+            <p>The ground floor: networks, servers, administration.</p>
+            <code class="log">stage('init') ✓</code>
+          </li>
+          <li class="stage">
+            <div class="stage-top"><span class="check" aria-hidden="true"></span><span class="when">2011 – 2015</span></div>
+            <h3>B.Sc. Computer Engineering</h3>
+            <p class="org">Ulm University of Applied Sciences</p>
+            <p>Worked in software development and IT administration throughout.</p>
+            <code class="log">stage('compile') ✓</code>
+          </li>
+          <li class="stage">
+            <div class="stage-top"><span class="check" aria-hidden="true"></span><span class="when">2015 – 2017</span></div>
+            <h3>M.Sc. Computer Science</h3>
+            <p class="org">Ulm University</p>
+            <p>Master’s thesis: a neural network that recognizes gestures from millimeter-wave radar data.</p>
+            <code class="log">stage('train') ✓</code>
+          </li>
+          <li class="stage">
+            <div class="stage-top"><span class="check" aria-hidden="true"></span><span class="when">2015 – 2017</span></div>
+            <h3>Student Software Developer</h3>
+            <p class="org">e.solutions · Part-time</p>
+            <p>Full-stack web apps for HMI development, alongside my studies.</p>
+            <code class="log">stage('test') ✓</code>
+          </li>
+          <li class="stage">
+            <div class="stage-top"><span class="check" aria-hidden="true"></span><span class="when">2018 – 2021</span></div>
+            <h3>Software Developer</h3>
+            <p class="org">Elektrobit</p>
+            <p>Designed and built a web app for HMI translations on my own – used by two teams of 20–30 people each. Mentored student employees.</p>
+            <code class="log">stage('integrate') ✓</code>
+          </li>
+          <li class="stage current">
+            <div class="stage-top"><span class="check" aria-hidden="true"></span><span class="when">2022 – now</span></div>
+            <h3>Software Developer, Tools &amp; DevOps</h3>
+            <p class="org">Bosch Rexroth</p>
+            <p>Product owner and developer of an in-house tool (React/TypeScript, Rust/Tauri), including a prototype MCP server. CI/CD for 100+ projects.</p>
+            <code class="log">stage('deploy') <span class="blink">running…</span></code>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <header class="section-head">
+        <p class="eyebrow reveal">Projects</p>
+        <h2 class="headline reveal">Built after hours.</h2>
+      </header>
+
+      <a class="feature spot reveal" href="https://detox-launcher.com">
+        <div class="feature-text">
+          <div class="dx-app">
+            <img class="dx-icon" src="assets/detox/icon.svg" width="56" height="56" alt="">
+            <span class="tile-kicker">Android app</span>
+          </div>
+          <h3>Detox<br>Launcher.</h3>
+          <p>A calm home screen for Android. Words instead of icons. Only the apps you need – plus screen time and a search that forgives typos.</p>
+          <span class="dx-facts">Google Play <i>·</i> 4,800 downloads <i>·</i> no ads</span>
+          <span class="more">detox-launcher.com <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="dx-stage" aria-hidden="true">
+          <svg class="dx-stars" viewBox="0 0 600 640" preserveAspectRatio="xMidYMin slice" fill="#fff"><circle cx="194" cy="57" r="1.3" opacity="0.25"/><circle cx="43" cy="204" r="0.8" opacity="0.75"/><circle cx="35" cy="193" r="0.6" opacity="0.25"/><circle cx="260" cy="27" r="0.6" opacity="0.75"/><circle cx="255" cy="314" r="0.6" opacity="0.35"/><circle cx="378" cy="222" r="0.6" opacity="0.75"/><circle cx="351" cy="19" r="0.7" opacity="0.25"/><circle cx="334" cy="51" r="0.9" opacity="0.35"/><circle cx="324" cy="217" r="1.1" opacity="0.35"/><circle cx="62" cy="217" r="0.7" opacity="0.45"/><circle cx="58" cy="271" r="1.1" opacity="0.25"/><circle cx="371" cy="189" r="1.1" opacity="0.6"/><circle cx="466" cy="177" r="0.9" opacity="0.45"/><circle cx="180" cy="302" r="1.3" opacity="0.35"/><circle cx="49" cy="114" r="0.9" opacity="0.45"/><circle cx="438" cy="109" r="0.6" opacity="0.25"/><circle cx="307" cy="63" r="0.8" opacity="0.35"/><circle cx="560" cy="160" r="1.3" opacity="0.25"/><circle cx="459" cy="218" r="0.8" opacity="0.45"/><circle cx="417" cy="226" r="1.1" opacity="0.6"/><circle cx="41" cy="36" r="0.8" opacity="0.6"/><circle cx="418" cy="25" r="1.3" opacity="0.45"/><circle cx="388" cy="377" r="0.9" opacity="0.45"/><circle cx="430" cy="337" r="0.8" opacity="0.25"/><circle cx="564" cy="135" r="1.1" opacity="0.25"/><circle cx="296" cy="83" r="0.8" opacity="0.35"/><circle cx="443" cy="151" r="0.9" opacity="0.25"/><circle cx="100" cy="153" r="0.8" opacity="0.35"/><circle cx="492" cy="328" r="0.8" opacity="0.6"/><circle cx="592" cy="259" r="0.9" opacity="0.35"/><circle cx="91" cy="67" r="0.7" opacity="0.35"/><circle cx="7" cy="316" r="0.7" opacity="0.45"/><circle cx="169" cy="55" r="1.1" opacity="0.45"/><circle cx="366" cy="121" r="0.7" opacity="0.75"/></svg>
+          <div class="dx-layer dx-front" data-depth="8">
+            <div class="dx-float">
+              <div class="dx-dev">
+                <div class="dx-screen">
+                  <img src="assets/detox/home.webp" width="420" height="935" alt="" decoding="async">
+                  <div class="dx-status"><span>09:32</span><span class="dx-sys"><svg viewBox="0 0 24 24"><path d="M12 20.5 1.2 8.9a15.6 15.6 0 0 1 21.6 0Z"/></svg><svg viewBox="0 0 24 24"><path d="M3 21h18V3Z"/></svg><svg class="dx-bat" viewBox="0 0 30 16"><rect x=".75" y="1.75" width="25.5" height="12.5" rx="5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/><rect x="3" y="4" width="17" height="8" rx="3"/><rect x="27.5" y="5.5" width="2" height="5" rx="1" fill-opacity=".5"/></svg></span></div>
+                  <span class="dx-lens"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="dx-layer dx-card-l" data-depth="12">
+            <div class="dx-float">
+              <div class="dx-card dx-st">
+                <div class="dx-card-top"><span>Screen time</span><span>Fri</span></div>
+                <div class="dx-st-big">21<small>min today</small></div>
+                <div class="dx-bars"><i style="--h:.86"></i><i style="--h:.64"></i><i style="--h:.72"></i><i style="--h:.48"></i><i class="now" style="--h:.36"></i><i class="off"></i><i class="off"></i></div>
+                <div class="dx-days"><span>M</span><span>T</span><span>W</span><span>T</span><span class="now">F</span><span>S</span><span>S</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="dx-layer dx-card-r" data-depth="10">
+            <div class="dx-float">
+              <div class="dx-card dx-sr">
+                <div class="dx-card-top"><span>Search</span></div>
+                <div class="dx-sr-q"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z"/></svg><span>camrea</span><b></b></div>
+                <div class="dx-sr-hit">Camera</div>
+                <div class="dx-sr-web"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.3 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.3-3.6C8.8 5.5 8.4 6.7 8.1 8ZM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6Zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg>Search the web for “camrea”</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <div class="duo">
+        <article class="tile spot reveal t-green">
+          <span class="tile-kicker">Self-hosted</span>
+          <h3>My own cloud.</h3>
+          <p>Proxmox, Home Assistant, backups and energy monitoring. Plus document management with a local AI model.</p>
+          <div class="rack" aria-hidden="true"><i></i><i></i><i></i></div>
+        </article>
+        <a class="tile spot reveal t-gray" href="https://github.com/kgruhler">
+          <span class="tile-kicker">Code</span>
+          <h3>GitHub.</h3>
+          <p>The code behind this site and the Detox Launcher website.</p>
+          <span class="more">github.com/kgruhler <span aria-hidden="true">↗</span></span>
+          <svg class="git-graph" viewBox="0 0 190 90" aria-hidden="true">
+            <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#2997ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs>
+            <path class="main" d="M6 66 H184"/>
+            <path class="br" d="M36 66 C56 66 52 26 76 26 H120 C144 26 140 66 160 66"/>
+            <circle cx="20" cy="66" r="5"/><circle cx="76" cy="26" r="5" class="c"/><circle cx="104" cy="66" r="5"/>
+            <circle cx="122" cy="26" r="5" class="c"/><circle cx="160" cy="66" r="5"/><circle cx="184" cy="66" r="5.5" class="head"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="portrait reveal" data-src="assets/portrait.jpg" data-alt="Kevin Paul" hidden></div>
+      <h2 class="mega reveal">Let’s build<br><span class="grad-text">what’s next.</span></h2>
+      <p class="contact-sub reveal">A new role, a project or a stubborn pipeline – I’d like to hear about it.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary btn-lg magnetic" href="mailto:kevin.paul@tuta.io"><span>kevin.paul@tuta.io</span></a>
+        <button class="btn btn-ghost" type="button" data-copy="kevin.paul@tuta.io">Copy email</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Kevin Paul</span>
+    <span class="footer-hint">Press <kbd>⌘</kbd><kbd>K</kbd>. There’s more.</span>
+    <a href="impressum.html">Legal notice &amp; privacy</a>
+  </footer>
+
+  <!-- ============ COMMAND PALETTE ============ -->
+  <dialog class="cmdk" id="cmdk" aria-label="Command palette">
+    <div class="cmdk-box">
+      <div class="cmdk-input">
+        <span aria-hidden="true">›</span>
+        <input type="text" placeholder="Where to? Type a command…" autocomplete="off" spellcheck="false" aria-label="Search commands">
+        <kbd>esc</kbd>
+      </div>
+      <ul class="cmdk-list" role="listbox"></ul>
+      <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> run</span></div>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
