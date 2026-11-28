@@ -13,6 +13,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script>document.documentElement.classList.add("js")</script>
+  <!-- Umami: selbst gehostete, cookielose Statistik (stats.kevinnovation.de) -->
+  <script defer src="https://stats.kevinnovation.de/script.js" data-website-id="7c29625d-23ac-4aee-bfc3-9761e56a4b48" data-domains="kevinnovation.de"></script>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -51,8 +53,8 @@
           I build the tools<br> other developers build with.
         </p>
         <div class="hero-cta fade-in" style="--d:.95s">
-          <a class="btn btn-primary magnetic" href="#contact"><span>Say hello</span></a>
-          <a class="btn btn-ghost" href="mailto:kevin.paul@tuta.io?subject=R%C3%A9sum%C3%A9%20request">Request résumé</a>
+          <a class="btn btn-primary magnetic" href="#contact" data-umami-event="hero-say-hello"><span>Say hello</span></a>
+          <a class="btn btn-ghost" href="mailto:kevin.paul@tuta.io?subject=R%C3%A9sum%C3%A9%20request" data-umami-event="resume-request">Request résumé</a>
         </div>
       </div>
       <a class="scroll-hint fade-in" style="--d:1.4s" href="#statement" aria-label="Scroll down"><span></span></a>
@@ -229,7 +231,7 @@
         <h2 class="headline reveal">Built after hours.</h2>
       </header>
 
-      <a class="feature spot reveal" href="https://detox-launcher.com">
+      <a class="feature spot reveal" href="https://detox-launcher.com" data-umami-event="open-detox-launcher">
         <div class="feature-text">
           <div class="dx-app">
             <img class="dx-icon" src="assets/detox/icon.svg" width="56" height="56" alt="">
@@ -283,7 +285,7 @@
           <p>Proxmox, Home Assistant, backups and energy monitoring. Plus document management with a local AI model.</p>
           <div class="rack" aria-hidden="true"><i></i><i></i><i></i></div>
         </article>
-        <a class="tile spot reveal t-gray" href="https://github.com/kgruhler">
+        <a class="tile spot reveal t-gray" href="https://github.com/kgruhler" data-umami-event="open-github">
           <span class="tile-kicker">Code</span>
           <h3>GitHub.</h3>
           <p>The code behind this site and the Detox Launcher website.</p>
@@ -305,8 +307,8 @@
       <h2 class="mega reveal">Let’s build<br><span class="grad-text">what’s next.</span></h2>
       <p class="contact-sub reveal">A new role, a project or a stubborn pipeline – I’d like to hear about it.</p>
       <div class="hero-cta reveal">
-        <a class="btn btn-primary btn-lg magnetic" href="mailto:kevin.paul@tuta.io"><span>kevin.paul@tuta.io</span></a>
-        <button class="btn btn-ghost" type="button" data-copy="kevin.paul@tuta.io">Copy email</button>
+        <a class="btn btn-primary btn-lg magnetic" href="mailto:kevin.paul@tuta.io" data-umami-event="email-click"><span>kevin.paul@tuta.io</span></a>
+        <button class="btn btn-ghost" type="button" data-copy="kevin.paul@tuta.io" data-umami-event="email-copy">Copy email</button>
       </div>
     </section>
   </main>
