@@ -903,3 +903,134 @@ a.tile:hover .git-graph .head { fill: var(--blue); }
   .stats .num { font-size: clamp(36px, 10.5vw, 48px); }
 }
 .nw { white-space: nowrap; }
+
+/* =====================================================================
+   VARIANT B HERO – developer-native
+   Grundzustand = fertiger Lauf (statisch, ohne JS, reduzierte Bewegung).
+   main.js setzt .vb-play nur zum Abspielen und entfernt es danach wieder.
+   ===================================================================== */
+.hero.vb {
+  align-items: stretch; text-align: left;
+  padding: 112px 22px 112px;
+}
+.hero.vb::before { display: none; } /* altes Punktraster */
+.vb-bg { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+.vb-bg::before { /* feines Raster, nach rechts oben ausgeblendet */
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px);
+  background-size: 64px 64px; background-position: calc(50% + 32px) 0;
+  -webkit-mask: radial-gradient(62% 70% at 76% 34%, #000 0%, rgb(0 0 0 / .5) 45%, transparent 78%);
+  mask: radial-gradient(62% 70% at 76% 34%, #000 0%, rgb(0 0 0 / .5) 45%, transparent 78%);
+}
+.vb-bg::after { /* Licht */
+  content: ""; position: absolute; inset: -10%;
+  background:
+    radial-gradient(28% 34% at 96% 74%, rgb(191 90 242 / .12), transparent 70%),
+    radial-gradient(34% 30% at 30% 44%, rgb(41 151 255 / .06), transparent 70%);
+}
+.vb-inner { position: relative; width: 100%; max-width: calc(var(--wrap) - 44px); margin: 0 auto; }
+
+/* Prompt */
+.vb-prompt { display: flex; align-items: center; gap: 10px; font: 500 15px/1 var(--mono); letter-spacing: 0; color: var(--text-2); }
+.vb-path { color: var(--blue); }
+.vb-arrow { color: var(--green); }
+.vb-prompt.is-typing .vb-typed::after { content: ""; display: inline-block; width: 8px; height: 16px; margin-left: 2px; vertical-align: -3px; background: var(--text-2); }
+
+/* Name */
+.vb-name { position: relative; display: grid; width: fit-content; margin: 18px 0 30px; font-size: clamp(64px, 14vw, 180px); }
+.vb-ghost, .vb-title {
+  grid-area: 1 / 1;
+  font-size: 1em; line-height: .9; letter-spacing: -.055em; font-weight: 800;
+  white-space: nowrap; margin-left: -.055em;
+}
+.vb-w { display: inline-block; padding: 0 .07em .07em 0; margin-right: -.07em; }
+.vb-title .vb-w {
+  background: linear-gradient(180deg, #fff 42%, #c8cadd);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.vb-ghost { color: rgb(255 255 255 / .13); visibility: hidden; }
+.vb-caret {
+  display: inline-block; width: max(4px, .034em); height: .72em; margin-left: .085em; vertical-align: baseline;
+  border-radius: 99px; background: linear-gradient(180deg, var(--teal), var(--blue));
+  box-shadow: 0 0 16px rgb(41 151 255 / .45);
+  transition: box-shadow .6s var(--ease-out);
+  animation: vb-blink 1.2s linear .3s 10;
+}
+.vb-glow { /* Licht, das vom Cursor ausgeht */
+  position: absolute; z-index: -1; left: 100%; top: 50%; width: 9em; height: 6.5em; translate: -50% -50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(41 151 255 / .34), rgb(100 210 255 / .1) 52%, transparent);
+}
+@keyframes vb-blink { 0%, 44% { opacity: 1; } 52%, 92% { opacity: .12; } 100% { opacity: 1; } }
+.vb-scan { position: absolute; left: 0; top: -.75em; bottom: -.45em; width: 1px; opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(100 210 255 / .45) 28%, rgb(100 210 255 / .45) 72%, transparent); }
+
+/* Ergebnis-Zeile: drei grüne Checks */
+.vb-meta { display: flex; flex-wrap: wrap; gap: 10px 30px; font: 500 15px/1.4 var(--mono); letter-spacing: 0; color: var(--text-2); }
+.vb-chk { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; transition: color .3s; }
+.vb-chk i {
+  position: relative; flex: none; width: 16px; height: 16px; border-radius: 50%;
+  background: rgb(48 209 88 / .14); box-shadow: inset 0 0 0 1px rgb(48 209 88 / .5);
+}
+.vb-chk i::after { /* Haken */
+  content: ""; position: absolute; left: 5.6px; top: 3.4px; width: 3.6px; height: 6.6px;
+  border: solid var(--green); border-width: 0 1.7px 1.7px 0; transform: rotate(45deg);
+}
+.vb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Wertversprechen + Aktionen */
+.vb-sub {
+  margin-top: 36px; max-width: 26em;
+  font-size: clamp(22px, 2.45vw, 34px); line-height: 1.22; font-weight: 600; letter-spacing: -.024em; color: var(--text);
+}
+.vb-sub span { color: var(--muted); }
+.vb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 44px; }
+.vb-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.vb-cmd {
+  display: inline-flex; align-items: center; gap: 10px; min-width: 300px; height: 54px; padding: 0 9px 0 18px;
+  font: 500 14px/1 var(--mono); letter-spacing: 0; color: var(--text-2); text-align: left; cursor: pointer;
+  border-radius: 16px; border: 1px solid var(--line); background: rgb(255 255 255 / .03);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .04);
+  transition: border-color .2s, background .2s;
+}
+.vb-cmd:hover { border-color: var(--line-2); background: rgb(255 255 255 / .06); }
+.vb-cmd-p { color: var(--green); }
+.vb-cmd-c { display: none; width: 2px; height: 17px; margin-left: -8px; border-radius: 2px; background: var(--text-2); }
+.vb-cmd.is-typing .vb-cmd-c { display: block; }
+.vb-cmd-k { margin-left: auto; display: inline-flex; gap: 3px; }
+.vb-cmd-enter { display: none; margin-left: auto; padding: 0 8px; color: var(--muted); }
+@media (hover: none) { .vb-cmd-k { display: none; } .vb-cmd-enter { display: inline; } }
+
+/* Abspielen (nur mit JS und ohne reduzierte Bewegung) */
+.vb-play .vb-ghost { visibility: visible; }
+.vb-play .vb-title .vb-w {
+  clip-path: inset(-.25em calc((1 - var(--p, 0)) * (100% + .3em) - .15em) -.3em -.15em);
+  background-image:
+    linear-gradient(90deg, transparent calc(var(--p, 0) * 100% - 1em), rgb(100 210 255 / calc(var(--b, 0) * .9)) calc(var(--p, 0) * 100% - .3em), rgb(41 151 255 / var(--b, 0)) calc(var(--p, 0) * 100%)),
+    linear-gradient(180deg, #fff 42%, #c8cadd);
+}
+.vb-play .vb-caret { animation: none; box-shadow: 0 0 26px 3px rgb(100 210 255 / .7); }
+.vb-play .vb-chk { color: var(--muted); }
+.vb-play .vb-chk.is-ok { color: var(--text-2); }
+.vb-play .vb-chk:not(.is-ok) i { background: none; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .16); }
+.vb-play .vb-chk.is-run i { box-shadow: none; border: 1.5px solid rgb(255 159 10 / .28); border-top-color: var(--orange); animation: spin .75s linear infinite; }
+.vb-play .vb-chk:not(.is-ok) i::after { opacity: 0; }
+.vb-play .vb-chk.is-ok i { animation: vb-pop .5s var(--ease-out); }
+@keyframes vb-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.18); } 100% { transform: none; } }
+.vb-play .vb-cmd-c { display: block; animation: blink 1s steps(1) infinite; }
+.vb-scroll { left: max(22px, calc(50% - (var(--wrap) - 44px) / 2)); translate: none; }
+
+/* schmal: Name zweizeilig, Buttons nebeneinander */
+@media (max-width: 640px) {
+  .hero.vb { padding: 96px 22px 104px; }
+  .vb-name { font-size: clamp(56px, 25vw, 132px); }
+  .vb-ghost .vb-w:first-child, .vb-title .vb-w:first-child { display: block; width: fit-content; }
+  .vb-name { margin: 18px 0 24px; }
+  .vb-prompt { font-size: 13px; gap: 8px; }
+  .vb-meta { flex-direction: column; align-items: flex-start; gap: 9px; font-size: 13px; }
+  .vb-chk { gap: 8px; }
+  .vb-sub { margin-top: 28px; font-size: clamp(22px, 6.4vw, 26px); }
+  .vb-actions { margin-top: 30px; gap: 12px; }
+  .vb-cta { width: 100%; flex-wrap: nowrap; gap: 10px; }
+  .vb-cta .btn { flex: 1 1 auto; justify-content: center; padding: 14px 16px; font-size: 16px; }
+  .vb-cmd { width: 100%; min-width: 0; height: 50px; }
+}

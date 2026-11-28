@@ -465,4 +465,126 @@
       $$("kbd").forEach(function (k) { if (k.textContent === "⌘") k.textContent = "Ctrl"; });
     }
   })();
+  /* =================================================================
+     VARIANT B HERO – ein Build-Lauf, der den Namen „baut“
+     HTML/CSS zeigen den fertigen Lauf; hier wird er nur abgespielt.
+     ================================================================= */
+  (function vbHero() {
+    var hero = $(".vb");
+    if (!hero) return;
+    var words = $$(".vb-title .vb-w", hero), caret = $(".vb-caret", hero), scan = $(".vb-scan", hero), glow = $(".vb-glow", hero);
+    var prompt = $(".vb-prompt", hero), typed = $(".vb-typed", hero), checks = $$(".vb-chk", hero);
+    var ins = $$("[data-vb-in]", hero).map(function (el) { return { el: el, t: parseFloat(el.getAttribute("data-vb-in")) || 0 }; });
+    var cmdBtn = $(".vb-cmd", hero), cmdT = $(".vb-cmd-t", hero);
+    var CMD = typed ? typed.textContent : "", FINAL = cmdT ? cmdT.textContent : "", cmdNow = FINAL;
+
+    // Befehlszeile öffnet die Palette – vorbelegt mit dem gerade gezeigten Befehl
+    if (cmdBtn) cmdBtn.addEventListener("click", function () {
+      var dlg = $("#cmdk"), inp = dlg && $("input", dlg);
+      if (!inp || !dlg.open) return;
+      inp.value = cmdNow; inp.dispatchEvent(new Event("input"));
+    });
+
+    // Licht sitzt genau auf dem Cursor (Fallback im CSS: rechts am Namen)
+    function placeGlow() {
+      if (!glow || !caret) return;
+      glow.style.left = (caret.offsetLeft + caret.offsetWidth / 2) + "px";
+      glow.style.top = (caret.offsetTop + caret.offsetHeight / 2) + "px";
+    }
+    placeGlow();
+    addEventListener("resize", placeGlow);
+
+    if (reduce || !words.length || !caret) return;
+    if (hero.getBoundingClientRect().bottom < innerHeight * 0.35) return; // schon weggescrollt
+
+    var T0 = 0.06, DT = 0.04, ENTER = 0.3, RUN0 = 0.34, RUN1 = 1.04, END = 1.5, PASS = [0.6, 0.82, 1.04];
+    var inOut = function (u) { return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+    var out = function (u) { return 1 - Math.pow(1 - u, 3); };
+
+    hero.classList.add("vb-play");
+    if (cmdT) cmdT.textContent = "";
+    var last = words[words.length - 1];
+    var m = words.map(function (w) { return { l: w.offsetLeft, t: w.offsetTop, w: w.offsetWidth }; });
+    var W = m.reduce(function (a, b) { return a + b.w; }, 0);
+    var cl = caret.offsetLeft, gap = cl - (last.offsetLeft + last.offsetWidth), lt = last.offsetTop;
+
+    function state(t) {
+      // 1 – Befehl tippen
+      var n = clamp(Math.floor((t - T0) / DT) + 1, 0, CMD.length);
+      if (typed) typed.textContent = CMD.slice(0, n);
+      if (prompt) prompt.classList.toggle("is-typing", t < ENTER);
+      // 2 – Name füllen, Cursor läuft mit
+      var u = clamp((t - RUN0) / (RUN1 - RUN0), 0, 1), P = inOut(u) * W, acc = 0, x = m[0].l, y = m[0].t;
+      words.forEach(function (w, i) {
+        var p = clamp((P - acc) / m[i].w, 0, 1), b = 1;
+        if (p > 0) { x = m[i].l + p * m[i].w; y = m[i].t; }
+        if (i < words.length - 1) b = clamp(1 - (P - acc - m[i].w) / (0.3 * W), 0, 1);
+        else if (u >= 1) b = clamp(1 - (t - RUN1) / 0.4, 0, 1);
+        w.style.setProperty("--p", p.toFixed(4));
+        w.style.setProperty("--b", b.toFixed(3));
+        acc += m[i].w;
+      });
+      var move = "translate(" + (x + gap - cl).toFixed(1) + "px," + (y - lt).toFixed(1) + "px)";
+      caret.style.transform = move;
+      if (glow) glow.style.transform = move;
+      caret.style.opacity = t < ENTER ? 0 : clamp((t - ENTER) / 0.08, 0, 1);
+      if (scan) {
+        scan.style.transform = "translateX(" + x.toFixed(1) + "px)";
+        scan.style.opacity = (t < RUN0 ? 0 : t < RUN1 ? clamp((t - RUN0) / 0.12, 0, 1) : clamp(1 - (t - RUN1) / 0.3, 0, 1)).toFixed(3);
+      }
+      // 3 – Checks: warten → laufen → bestanden
+      checks.forEach(function (c, i) {
+        c.classList.toggle("is-run", t >= ENTER && t < PASS[i]);
+        c.classList.toggle("is-ok", t >= PASS[i]);
+      });
+      // 4 – Rest blendet ein
+      ins.forEach(function (o) {
+        var k = out(clamp((t - o.t) / 0.55, 0, 1));
+        o.el.style.opacity = k.toFixed(3);
+        o.el.style.transform = k < 1 ? "translateY(" + ((1 - k) * 14).toFixed(1) + "px)" : "";
+      });
+    }
+
+    function finish() {
+      words.forEach(function (w) { w.style.removeProperty("--p"); w.style.removeProperty("--b"); });
+      caret.style.transform = caret.style.opacity = "";
+      if (glow) glow.style.transform = "";
+      if (scan) scan.style.transform = scan.style.opacity = "";
+      if (prompt) prompt.classList.remove("is-typing");
+      if (typed) typed.textContent = CMD;
+      checks.forEach(function (c) { c.classList.remove("is-run", "is-ok"); });
+      ins.forEach(function (o) { o.el.style.opacity = o.el.style.transform = ""; });
+      hero.classList.remove("vb-play");
+      suggest();
+    }
+
+    // Vorschläge in der Befehlszeile: einmal durchlaufen, dann ruhig stehen bleiben
+    function suggest() {
+      if (!cmdT) return;
+      var list = ["go to career", "open github", FINAL], li = 0;
+      cmdT.textContent = "";
+      cmdBtn.classList.add("is-typing");
+      (function typeIt() {
+        var s = list[li], j = 0;
+        cmdNow = s;
+        (function step() {
+          cmdT.textContent = s.slice(0, ++j);
+          if (j < s.length) return setTimeout(step, 42 + Math.random() * 46);
+          if (++li >= list.length) return setTimeout(function () { cmdBtn.classList.toggle("is-typing", false); }, 1200);
+          setTimeout(function erase() {
+            cmdT.textContent = cmdT.textContent.slice(0, -1);
+            if (cmdT.textContent) setTimeout(erase, 22); else setTimeout(typeIt, 260);
+          }, 1700);
+        })();
+      })();
+    }
+
+    var start = performance.now();
+    (function frame(now) {
+      var t = (now - start) / 1000;
+      if (t >= END) return finish();
+      state(t);
+      requestAnimationFrame(frame);
+    })(start);
+  })();
 })();

@@ -37,27 +37,35 @@
 
   <main id="top">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="hero">
-      <canvas class="aurora" aria-hidden="true"></canvas>
-      <div class="aurora-fallback" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="hero-tag fade-in" style="--d:.1s">
-          <span class="status-dot"></span>DevOps Engineer · Developer Tools<span class="opt">&nbsp;· Ulm, Germany</span>
+    <!-- ============ HERO (Variant B: developer-native) ============ -->
+    <section class="hero vb" id="hero">
+      <div class="vb-bg" aria-hidden="true"></div>
+      <div class="vb-inner">
+        <p class="vb-prompt" aria-hidden="true"><span class="vb-path">~</span><span class="vb-arrow">❯</span><span class="vb-typed">whoami</span></p>
+        <div class="vb-name">
+          <span class="vb-ghost" aria-hidden="true"><span class="vb-w">Kevin</span> <span class="vb-w">Paul</span></span>
+          <h1 class="vb-title"><span class="vb-w">Kevin</span> <span class="vb-w">Paul</span><span class="vb-caret" aria-hidden="true"></span></h1>
+          <span class="vb-glow" aria-hidden="true"></span>
+          <span class="vb-scan" aria-hidden="true"></span>
+        </div>
+        <p class="vb-meta">
+          <span class="vb-chk"><i aria-hidden="true"></i>DevOps Engineer</span><span class="vb-sr">, </span>
+          <span class="vb-chk"><i aria-hidden="true"></i>Developer Tools</span><span class="vb-sr">, </span>
+          <span class="vb-chk"><i aria-hidden="true"></i>Ulm, Germany</span>
         </p>
-        <h1 class="hero-title" aria-label="Kevin Paul.">
-          <span class="mask"><span style="--d:.25s">Kevin</span></span>
-          <span class="mask"><span style="--d:.4s">Paul<i>.</i></span></span>
-        </h1>
-        <p class="hero-sub fade-in" style="--d:.75s">
-          I build the tools<br> other developers build with.
-        </p>
-        <div class="hero-cta fade-in" style="--d:.95s">
-          <a class="btn btn-primary magnetic" href="#contact" data-umami-event="hero-say-hello"><span>Say hello</span></a>
-          <a class="btn btn-ghost" href="mailto:kevin.paul@tuta.io?subject=R%C3%A9sum%C3%A9%20request" data-umami-event="resume-request">Request résumé</a>
+        <p class="vb-sub" data-vb-in=".34">I build the tools <span>other developers build with.</span></p>
+        <div class="vb-actions" data-vb-in=".5">
+          <div class="vb-cta">
+            <a class="btn btn-primary magnetic" href="#contact" data-umami-event="hero-say-hello"><span>Say hello</span></a>
+            <a class="btn btn-ghost" href="mailto:kevin.paul@tuta.io?subject=R%C3%A9sum%C3%A9%20request" data-umami-event="resume-request">Request résumé</a>
+          </div>
+          <button class="vb-cmd" type="button" data-cmdk aria-label="Open command palette, try sudo hire kevin">
+            <span class="vb-cmd-p" aria-hidden="true">❯</span><span class="vb-cmd-t" aria-hidden="true">sudo hire kevin</span><span class="vb-cmd-c" aria-hidden="true"></span>
+            <span class="vb-cmd-k" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span><span class="vb-cmd-enter" aria-hidden="true">↵</span>
+          </button>
         </div>
       </div>
-      <a class="scroll-hint fade-in" style="--d:1.4s" href="#statement" aria-label="Scroll down"><span></span></a>
+      <a class="scroll-hint vb-scroll" data-vb-in="1.05" href="#statement" aria-label="Scroll down"><span></span></a>
     </section>
 
     <!-- ============ STATEMENT (words light up on scroll) ============ -->
