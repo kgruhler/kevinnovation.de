@@ -19,7 +19,7 @@
   $$("#year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   /* ---------- Statistik (Umami, optional) ---------- */
-  function track(name, data) {
+  function trackEvent(name, data) {
     try { if (window.umami && typeof window.umami.track === "function") window.umami.track(name, data); } catch (e) {}
   }
 
@@ -443,8 +443,8 @@
       });
       var cur = list.children[sel]; if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
     }
-    function exec(i) { var c = shown[i]; if (!c) return; close(); track("command", { command: c.t }); setTimeout(c.run, 60); }
-    function openDlg() { if (dlg.open) return; track("command-palette-open"); input.value = ""; sel = 0; render(); dlg.showModal(); input.focus(); }
+    function exec(i) { var c = shown[i]; if (!c) return; close(); trackEvent("command", { command: c.t }); setTimeout(c.run, 60); }
+    function openDlg() { if (dlg.open) return; trackEvent("command-palette-open"); input.value = ""; sel = 0; render(); dlg.showModal(); input.focus(); }
     function close() { if (dlg.open) dlg.close(); }
 
     input.addEventListener("input", function () { sel = 0; render(); });
