@@ -2,7 +2,7 @@
 
 Personal website of Kevin Paul – DevOps engineer & developer tools.
 Plain HTML/CSS/JS, no build step, no third-party fonts or scripts. Hosted on GitHub Pages.
-Visitor statistics: self-hosted Umami at stats.kevinnovation.de (cookieless, no IPs stored).
+Visitor statistics: self-hosted Umami on the home server, exposed via Tailscale Funnel (only /script.js and /api/send) (cookieless, no IPs stored).
 
 ## Run locally
 
