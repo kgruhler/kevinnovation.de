@@ -33,8 +33,8 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
   }
 
-  function copy(text) {
-    var done = function () { toast("Email copied. Talk soon."); };
+  function copy(text, msg) {
+    var done = function () { toast(msg || "Email copied. Talk soon."); };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done, function () { toast(text); });
     } else {
@@ -403,15 +403,17 @@
     }
     var input = $("input", dlg), list = $(".cmdk-list", dlg);
     var mail = "kevin.paul@tuta.io";
-    function go(sel) { return function () { var el = $(sel); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }; }
+    function go(sel) { return function () { setTimeout(function () { var el = $(sel); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }, 60); }; }
+    // Mail direkt in der Klick-Geste öffnen; Adresse zusätzlich kopieren, falls kein Mailprogramm eingerichtet ist
+    function mailto(q) { return function () { copy(mail, "Opening your mail app. Address copied, too."); location.href = "mailto:" + mail + (q || ""); }; }
     function open(url) { return function () { window.open(url, "_blank", "noopener"); }; }
     var cmds = [
       { ic: "◆", t: "Go to Focus", k: "focus skills stack tech schwerpunkte", h: "focus", run: go("#focus") },
       { ic: "⎇", t: "Go to Career", k: "career experience resume cv pipeline jobs werdegang lebenslauf", h: "career", run: go("#pipeline") },
       { ic: "▣", t: "Go to Projects", k: "projects apps detox launcher home server github projekte", h: "projects", run: go("#projects") },
-      { ic: "✉", t: "Write an email", k: "contact mail email write hello message kontakt", h: "mail", run: function () { location.href = "mailto:" + mail; } },
+      { ic: "✉", t: "Write an email", k: "contact mail email write hello message kontakt", h: "mail", run: mailto() },
       { ic: "⧉", t: "Copy email address", k: "copy mail email address clipboard kopieren", h: "copy", run: function () { copy(mail); } },
-      { ic: "↓", t: "Request résumé", k: "resume résumé cv pdf request lebenslauf bewerbung", h: "mail", run: function () { location.href = "mailto:" + mail + "?subject=R%C3%A9sum%C3%A9%20request"; } },
+      { ic: "↓", t: "Request résumé", k: "resume résumé cv pdf request lebenslauf bewerbung", h: "mail", run: mailto("?subject=R%C3%A9sum%C3%A9%20request") },
       { ic: "◐", t: "Open Detox Launcher", k: "detox launcher app android website", h: "↗", run: open("https://detox-launcher.com") },
       { ic: "⌥", t: "Open GitHub", k: "github code repos source kgruhler", h: "↗", run: open("https://github.com/kgruhler") },
       { ic: "§", t: "Open legal notice & privacy", k: "impressum legal privacy imprint datenschutz", h: "legal", run: function () { location.href = "impressum.html"; } },
@@ -443,7 +445,7 @@
       });
       var cur = list.children[sel]; if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
     }
-    function exec(i) { var c = shown[i]; if (!c) return; close(); trackEvent("command", { command: c.t }); setTimeout(c.run, 60); }
+    function exec(i) { var c = shown[i]; if (!c) return; close(); trackEvent("command", { command: c.t }); c.run(); }
     function openDlg() { if (dlg.open) return; trackEvent("command-palette-open"); input.value = ""; sel = 0; render(); dlg.showModal(); input.focus(); }
     function close() { if (dlg.open) dlg.close(); }
 
