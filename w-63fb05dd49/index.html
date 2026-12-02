@@ -62,6 +62,13 @@ button, input { font: inherit; color: inherit; }
 h1 { margin-top: 14px; font: italic 600 clamp(40px, 11vw, 68px)/.95 var(--serif); letter-spacing: -.01em; color: var(--gold-2); text-shadow: 0 2px 0 rgb(0 0 0 / .35), 0 0 34px rgb(243 201 107 / .35); }
 h1 span { display: block; font-style: normal; font-weight: 500; font-size: .62em; letter-spacing: .02em; color: var(--creme); margin-top: .18em; }
 .unter { margin-top: 14px; color: var(--leise); font-size: 16px; }
+.countdown { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.countdown div { min-width: 62px; padding: 8px 6px 6px; border-radius: 12px; background: rgb(0 0 0 / .25); border: 1px solid rgb(243 201 107 / .3); display: grid; gap: 2px; }
+.countdown b { font: 700 26px/1 var(--serif); color: var(--gold-2); font-variant-numeric: tabular-nums; }
+.countdown span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--leise); }
+.cd-text { margin-top: 8px; font-size: 14px; color: var(--creme-2); }
+.tipp { margin-top: 8px; font-size: 13px; color: rgb(185 199 189 / .75); }
+@media (prefers-reduced-motion: reduce) { .tipp { display: none; } }
 .deko { display: block; margin: 14px auto 0; width: 120px; height: 12px; }
 
 /* Schritte */
@@ -199,6 +206,12 @@ footer a { color: inherit; }
     <h1 id="titel">Wichtel<span>auswahl</span></h1>
     <svg class="deko" viewBox="0 0 120 12" aria-hidden="true"><path d="M0 6h46M74 6h46" stroke="#f3c96b" stroke-opacity=".6"/><path d="M60 0l3 6-3 6-3-6z" fill="#f3c96b"/></svg>
     <p class="unter" id="unter"></p>
+    <div class="countdown" id="countdown" hidden aria-live="off">
+      <div><b id="cd-t">0</b><span>Tage</span></div><div><b id="cd-h">0</b><span>Std</span></div>
+      <div><b id="cd-m">0</b><span>Min</span></div><div><b id="cd-s">0</b><span>Sek</span></div>
+    </div>
+    <p class="cd-text" id="cd-text" hidden></p>
+    <p class="tipp" id="tipp">❄️ Tipp: Antippen oder Handy schütteln lässt es schneien</p>
   </header>
 
   <section class="schritt aktiv karte" id="s-wer" aria-labelledby="h-wer">
@@ -248,7 +261,7 @@ footer a { color: inherit; }
 <footer><a href="/impressum.html">Impressum</a></footer>
 <canvas id="konfetti" aria-hidden="true"></canvas>
 
-<script>const DATEN = {"titel": "Gruhlis Wichtelauswahl", "jahr": 2026, "untertitel": "Wer beschenkt wen? Der Wichtel entscheidet.", "hinweis": "", "iter": 150000, "personen": [{"n": "Kevin", "fragen": [{"frage": "Wie ist deine Spintnummer in der Arbeit?", "optionen": ["432", "324", "423", "342"], "salz": "0da2161fa7211d67de73d8084c8b8ed8", "ziele": [{"c": "0488bc83f488784b8a6fef2c3961484c6ff7c8110ec8534163f67ae4c9007151dd74c419adea11c9709ac430081e7eb9", "t": "4a4e236adbb48138e36f8414e0dd52b5"}]}]}, {"n": "Thea", "fragen": [{"frage": "Key and …?", "optionen": ["Keele", "Peele", "Kyle", "Beele"], "salz": "1553b98d139c95a803fe38737cf5bcf2", "ziele": [{"c": "c02e17b98be18eb8826b9dfbd641e3ec91c643c9087c240c05de0fc0d08640ad6deb8f71fa3b2779d2323e54c05a92f1", "t": "5f5954c27bdd945c25e3b32c83bdca90"}]}]}, {"n": "Jessi", "fragen": [{"frage": "Mit wem hast du Tomb Raider gezockt?", "optionen": ["Svenja", "Steffi", "Livia", "Saskia"], "salz": "f85df914bdbfb644a3ede9d7f65c2784", "ziele": [{"c": "db3087e1d6d76b61ab7ea19f2b051e15652894eff3e9f8cfe524310125469a86d5ced00a343747a83e0c9e7bb138ef9a", "t": "d5adfe9f215035107b3dceb2d3e9b06f"}]}]}, {"n": "Gabriel", "fragen": [{"frage": "Wie viele 8er hat deine Mailadresse?", "optionen": ["3", "6", "5", "8"], "salz": "bed5423d7cff888145ab682d7e4fd298", "ziele": [{"c": "81dac04fdee4dbbe24569eff2816990df355f0e358889f7da4322a7d040195c35366d2990c2c4369f487d8615cc1b5cd", "t": "761530bab511c758a7300127bd31f6ae"}]}]}, {"n": "Papa", "fragen": [{"frage": "Welches David-Gilmour-Album mag Kevin am liebsten?", "optionen": ["Rattle That Lock", "About Face", "On an Island", "David Gilmour"], "salz": "f3d7bf66f6dfc9c00d89b6d7321537e4", "ziele": [{"c": "168f20c8c4a02e422757083d2e509a7aa3fcdfc61ed3ba282a0bddfd7a3187bfb888c6b3909fc238e6e6851aa7b9315c", "t": "fb2ecb4967089e879e8bc5297a7267dc"}]}]}, {"n": "Mama", "fragen": [{"frage": "Welche Windelgröße hat Aron?", "optionen": ["4", "5", "6", "7"], "salz": "58d7a99aa7922a75cdf75811bb751cb6", "ziele": [{"c": "26b7ecd3f85c490341cf47e2af30052f42785f3bf2e0c5f11bcbd82223363c0e07f96f49c712c5c77005f26b22e27fa2", "t": "2e03024eb149612259c78c9c5d48fb05"}]}]}]};</script>
+<script>const DATEN = {"titel": "Gruhlis Wichtelauswahl", "jahr": 2026, "untertitel": "Wer beschenkt wen? Der Wichtel entscheidet.", "hinweis": "Maximal 20 € pro Geschenk · Treffen am 25.12. ab 17 Uhr bei Kevin und Thea", "treffen": "2026-12-25T17:00:00+01:00", "iter": 150000, "personen": [{"n": "Kevin", "fragen": [{"frage": "Wie ist deine Spintnummer in der Arbeit?", "optionen": ["432", "423", "342", "324"], "salz": "c1d205113e34e385349bbb265ceb7d7d", "ziele": [{"c": "08b58de42eeb21906ac704f8a3b41913e6fd7abebad29b04e7c3b1387570abad99c6d9bb7431da6ebcdc2d4ccf7757be", "t": "e4a08b4885ae8e3ac52c78f7ad87d6f1"}]}]}, {"n": "Thea", "fragen": [{"frage": "Key and …?", "optionen": ["Kyle", "Keele", "Peele", "Beele"], "salz": "dd7e4ddd36f6773b59fe7a026fee6dc1", "ziele": [{"c": "a19bb5a18173b771a74694f4b4d1193307ee20aa3d4542d104ea46eeb08de4aea726ec5b888557c0a3cfa6aab25cf7dd", "t": "68d97a4c525dd37162a7ec7246326979"}]}]}, {"n": "Jessi", "fragen": [{"frage": "Mit wem hast du Tomb Raider gezockt?", "optionen": ["Livia", "Steffi", "Saskia", "Svenja"], "salz": "f8e8c57f34d02cc58759b722ae774618", "ziele": [{"c": "13cc7a25f642991545a7ae47a6d513a0b8872bbd39fc3eccbf64f6af1cc164ebd785f980fa89aad848391599fa529c2f", "t": "c6a62d5ae87816acacc5e12dd7bb0b48"}]}]}, {"n": "Gabriel", "fragen": [{"frage": "Wie viele 8er hat deine Mailadresse?", "optionen": ["6", "3", "5", "8"], "salz": "60594f47ef5b601649221655ff0892c4", "ziele": [{"c": "b40b82dfdca36dc7be16731f2ed57e11575fd85385d47489b28c4b701854e8c7ba5bf727e648d3535d492e210dfe6a4a", "t": "1f005fba21c57de256e1026c8d08737e"}]}]}, {"n": "Papa", "fragen": [{"frage": "Welches David-Gilmour-Album mag Kevin am liebsten?", "optionen": ["Rattle That Lock", "About Face", "On an Island", "David Gilmour"], "salz": "8a9dc121fc233a784fe4e09948fa6a01", "ziele": [{"c": "7a5314428ecdd2030c1fd207ae2cb29be8fda3993c1df602703c1266146f8bbc6f4db22dd92b01b3db9d174d809f584c", "t": "2b5ca802fd68a9189a630f0fd8516329"}]}]}, {"n": "Mama", "fragen": [{"frage": "Welche Windelgröße hat Aron?", "optionen": ["5", "7", "6", "4"], "salz": "732961443cf5f2c59f140cbd97eb3c83", "ziele": [{"c": "256375f1a88ff8202675c60c132fcf76398b12b3a0236c9c4dedfb63356cee14bd7f9824ed0fd27c8e5fedf4f3d15460", "t": "203199c61f536d5c675b17adcd7b02f7"}]}]}]};</script>
 <script>
 /* ---------- Kryptografie (reines JavaScript, damit es auch ohne HTTPS/Secure Context läuft) ----------
    Schlüssel = PBKDF2-HMAC-SHA256(Antwort normalisiert, Salz, n); Name = XOR mit SHA256(encKey‖Zähler),
@@ -360,6 +373,24 @@ const Krypto = (() => {
   const sp = document.createElement("span"); sp.textContent = worte[worte.length - 1]; t.append(sp);
   if (DATEN.jahr) $("jahr").textContent = "✦ Weihnachten " + DATEN.jahr + " ✦";
   $("unter").textContent = DATEN.untertitel || "";
+
+  // Countdown bis zum Treffen
+  if (DATEN.treffen) {
+    const zielZeit = new Date(DATEN.treffen).getTime();
+    const cd = $("countdown"), txt = $("cd-text");
+    txt.hidden = false;
+    const tick = () => {
+      const rest = zielZeit - Date.now();
+      if (!(rest > 0)) { cd.hidden = true; txt.textContent = "🎄 Frohe Weihnachten – es ist so weit!"; return false; }
+      cd.hidden = false;
+      const sek = Math.floor(rest / 1000);
+      $("cd-t").textContent = Math.floor(sek / 86400); $("cd-h").textContent = Math.floor(sek / 3600) % 24;
+      $("cd-m").textContent = Math.floor(sek / 60) % 60; $("cd-s").textContent = sek % 60;
+      txt.textContent = "bis zum Treffen am " + new Date(zielZeit).toLocaleDateString("de-DE", { day: "numeric", month: "long" }) + " um " + new Date(zielZeit).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+      return true;
+    };
+    if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 1000); }
+  }
 
   // Lichterkette
   try {
@@ -490,12 +521,15 @@ const Krypto = (() => {
 
   // ---------- Schnee ----------
   const sc = $("schnee"), sx = sc.getContext("2d");
-  let flocken = [], schneeLaeuft = false, w = 0, h = 0, dpr = 1;
+  let flocken = [], extra = [], wind = 0, schneeLaeuft = false, w = 0, h = 0, dpr = 1;
   function groesse() {
+    const breiteNeu = innerWidth !== w;   // Handy: Adressleiste ändert nur die Höhe -> Flocken behalten
     dpr = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
     for (const c of [sc, $("konfetti")]) { c.width = w * dpr; c.height = h * dpr; }
-    const n = Math.min(140, Math.round(w * h / 9000));
-    flocken = Array.from({ length: n }, () => neueFlocke(true));
+    if (breiteNeu || !flocken.length) {
+      const n = Math.min(140, Math.round(w * h / 9000));
+      flocken = Array.from({ length: n }, () => neueFlocke(true));
+    }
   }
   function neueFlocke(irgendwo) {
     const r = Math.random() * 2.4 + .6;
@@ -504,14 +538,59 @@ const Krypto = (() => {
   function schnee(t) {
     if (!schneeLaeuft) return;
     sx.setTransform(dpr, 0, 0, dpr, 0, 0); sx.clearRect(0, 0, w, h);
+    wind *= .97;
+    sx.fillStyle = "#fff";
     for (const f of flocken) {
-      f.y += f.v; f.x += Math.sin(t / 1600 + f.ph) * .35;
+      f.y += f.v; f.x += Math.sin(t / 1600 + f.ph) * .35 + wind * f.r;
       if (f.y > h + 10) Object.assign(f, neueFlocke(false));
-      sx.globalAlpha = f.a; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fillStyle = "#fff"; sx.fill();
+      if (f.x < -10) f.x = w + 10; else if (f.x > w + 10) f.x = -10;
+      sx.globalAlpha = f.a; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fill();
+    }
+    // Zusatzflocken (Tippen/Schütteln): fliegen auf, bremsen ab und rieseln dann wie normaler Schnee
+    for (let i = extra.length - 1; i >= 0; i--) {
+      const f = extra[i];
+      f.vx *= .96; f.vy = f.vy * .96 + f.v * .04;
+      f.x += f.vx + Math.sin(t / 1400 + f.ph) * .3 + wind * f.r; f.y += f.vy;
+      if (f.y > h + 12 || f.x < -40 || f.x > w + 40) { extra.splice(i, 1); continue; }
+      sx.globalAlpha = f.a; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fill();
     }
     requestAnimationFrame(schnee);
   }
   function schneeStart() { if (bewegung && !schneeLaeuft && !document.hidden) { schneeLaeuft = true; requestAnimationFrame(schnee); } }
+  function wirbel(x, y, n, kraft) {
+    for (let i = 0; i < n && extra.length < 450; i++) {
+      const r = Math.random() * 2.8 + .8, wkl = Math.random() * 6.283, sp = Math.random() * kraft;
+      extra.push({ x, y, r, v: r * .4 + .3, vx: Math.cos(wkl) * sp, vy: Math.sin(wkl) * sp - kraft * .35,
+                   ph: Math.random() * 6.28, a: Math.random() * .4 + .55 });
+    }
+  }
+  // Tippen irgendwo: Schneewolke an der Stelle
+  addEventListener("pointerdown", (e) => { if (bewegung) wirbel(e.clientX, e.clientY, 26, 5); }, { passive: true });
+  // Schütteln: dichter Schneefall von oben + Windstoß
+  let letzte = null, ruhe = 0;
+  function bewegungMessen(e) {
+    const a = e.accelerationIncludingGravity || e.acceleration;
+    if (!a || a.x == null) return;
+    if (letzte) {
+      const d = Math.abs(a.x - letzte.x) + Math.abs(a.y - letzte.y) + Math.abs(a.z - letzte.z), jetzt = Date.now();
+      if (d > 24 && jetzt - ruhe > 350) {
+        ruhe = jetzt;
+        wind = Math.max(-3, Math.min(3, (a.x - letzte.x) / 6));
+        for (let i = 0; i < 6; i++) wirbel(Math.random() * w, -5, 12, 2);
+        if (navigator.vibrate) try { navigator.vibrate(15); } catch (e2) {}
+      }
+    }
+    letzte = { x: a.x, y: a.y, z: a.z };
+  }
+  if (bewegung && "DeviceMotionEvent" in window) {
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+      // iPhone: Erlaubnis nur nach einem Tippen erfragbar
+      addEventListener("click", function frage() {
+        removeEventListener("click", frage);
+        DeviceMotionEvent.requestPermission().then((r) => { if (r === "granted") addEventListener("devicemotion", bewegungMessen); }).catch(() => {});
+      });
+    } else addEventListener("devicemotion", bewegungMessen);
+  }
   groesse(); schneeStart();
   addEventListener("resize", groesse);
   document.addEventListener("visibilitychange", () => { if (document.hidden) schneeLaeuft = false; else schneeStart(); });
